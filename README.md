@@ -21,6 +21,12 @@ Amounts must be positive, with up to two decimal places. Each deposit is limited
 
 The [original Java source](archive/ATMInterface.java.txt) and [sample output](Output%20of%20%20ATM%20Interface%20Project.pdf) document the college version. The [revised program](ATMInterface.java) removes the pretend login, uses exact decimal arithmetic and handles interrupted input.
 
+## What happens if a withdrawal fails?
+
+Try withdrawing 10000, then another 0.01. The first request uses the entire balance. The second shows an error and leaves the balance at 0.00. Choose 5 to confirm that only the first withdrawal appears in the history.
+
+The program checks the amount and available funds before it changes the balance. Successful transactions record the resulting balance so earlier entries remain easy to verify.
+
 ## Automated checks
 
 Run `python3 check.py` with Python 3.9+ and JDK 21 on your PATH. The script compiles all Java sources in a temporary directory and compares selected console runs with expected results. GitHub Actions runs the same checks on pushes and pull requests.
